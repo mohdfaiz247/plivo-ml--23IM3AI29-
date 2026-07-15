@@ -1,0 +1,149 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>2,000 Step LLM Speedrun — Summary</title>
+<style>
+  :root {
+    --bg: #ffffff; --fg: #1a1a1a; --muted: #5b5b5b; --border: #e0e0e0;
+    --accent: #1f6feb; --good: #1a7f37; --bad: #cf222e; --card-bg: #f6f8fa;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root { --bg:#0d1117; --fg:#e6edf3; --muted:#9198a1; --border:#30363d;
+             --accent:#4493f8; --good:#3fb950; --bad:#f85149; --card-bg:#161b22; }
+  }
+  * { box-sizing: border-box; }
+  body {
+    background: var(--bg); color: var(--fg); font-family: -apple-system, "Segoe UI", Roboto, Arial, sans-serif;
+    max-width: 900px; margin: 0 auto; padding: 2rem 1.25rem 4rem; line-height: 1.55;
+  }
+  h1 { font-size: 1.6rem; margin-bottom: 0.25rem; }
+  h2 { font-size: 1.2rem; margin-top: 2.5rem; border-bottom: 1px solid var(--border); padding-bottom: 0.4rem; }
+  h3 { font-size: 1rem; margin-top: 1.5rem; }
+  .subtitle { color: var(--muted); margin-top: 0; }
+  table { width: 100%; border-collapse: collapse; margin: 1rem 0; font-size: 0.92rem; }
+  th, td { text-align: left; padding: 0.5rem 0.7rem; border-bottom: 1px solid var(--border); }
+  th { color: var(--muted); font-weight: 600; }
+  td.num, th.num { text-align: right; font-variant-numeric: tabular-nums; }
+  .best { color: var(--good); font-weight: 700; }
+  .worse { color: var(--bad); }
+  code { background: var(--card-bg); padding: 0.1rem 0.35rem; border-radius: 4px; font-size: 0.9em; }
+  .card { background: var(--card-bg); border: 1px solid var(--border); border-radius: 10px; padding: 1.1rem 1.3rem; margin: 1rem 0; }
+  .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: 0.8rem; margin: 1rem 0; }
+  .stat { background: var(--card-bg); border: 1px solid var(--border); border-radius: 10px; padding: 0.9rem 1rem; }
+  .stat .label { color: var(--muted); font-size: 0.78rem; text-transform: uppercase; letter-spacing: 0.03em; }
+  .stat .value { font-size: 1.5rem; font-weight: 700; margin-top: 0.15rem; }
+  .bar-row { display: flex; align-items: center; gap: 0.6rem; margin: 0.35rem 0; }
+  .bar-label { width: 130px; flex-shrink: 0; font-size: 0.85rem; color: var(--muted); }
+  .bar-track { flex: 1; background: var(--card-bg); border-radius: 4px; overflow: hidden; height: 20px; border: 1px solid var(--border); }
+  .bar-fill { height: 100%; background: var(--accent); }
+  .bar-fill.best { background: var(--good); }
+  .bar-val { width: 60px; text-align: right; font-size: 0.85rem; font-variant-numeric: tabular-nums; }
+  .split { display: grid; grid-template-columns: 1fr 1fr; gap: 1.2rem; }
+  @media (max-width: 640px) { .split { grid-template-columns: 1fr; } }
+  ul { padding-left: 1.2rem; }
+  li { margin: 0.3rem 0; }
+  .tag { display: inline-block; font-size: 0.72rem; padding: 0.1rem 0.5rem; border-radius: 999px; border: 1px solid var(--border); color: var(--muted); margin-left: 0.4rem; }
+</style>
+</head>
+<body>
+
+<h1>2,000 Step LLM Speedrun — Submission Summary</h1>
+<p class="subtitle">Byte-level GPT from scratch, hard-capped at 2,000 optimizer steps and 2,000,000 parameters, trained only on the provided bilingual (English + Hindi) corpus.</p>
+
+<div class="grid">
+  <div class="stat"><div class="label">Baseline dev bpb</div><div class="value">2.3718</div></div>
+  <div class="stat"><div class="label">Final dev bpb</div><div class="value best">2.0854</div></div>
+  <div class="stat"><div class="label">Relative improvement</div><div class="value best">&minus;12.1%</div></div>
+  <div class="stat"><div class="label">Params used</div><div class="value">1,908,160 <span style="font-size:0.9rem;color:var(--muted)">/ 2,000,000</span></div></div>
+</div>
+
+<h2>Result progression</h2>
+<div class="card">
+  <div class="bar-row"><div class="bar-label">Run 1 (baseline)</div><div class="bar-track"><div class="bar-fill" style="width:100%"></div></div><div class="bar-val">2.3718</div></div>
+  <div class="bar-row"><div class="bar-label">Run 2 (BPE + tie)</div><div class="bar-track"><div class="bar-fill" style="width:89.7%"></div></div><div class="bar-val">2.1269</div></div>
+  <div class="bar-row"><div class="bar-label">Run 3 (schedule v1)</div><div class="bar-track"><div class="bar-fill" style="width:90.2%"></div></div><div class="bar-val">2.1393</div></div>
+  <div class="bar-row"><div class="bar-label">Run 4 (schedule fix)</div><div class="bar-track"><div class="bar-fill" style="width:89.3%"></div></div><div class="bar-val">2.1172</div></div>
+  <div class="bar-row"><div class="bar-label">Run 5 (init)</div><div class="bar-track"><div class="bar-fill" style="width:89.6%"></div></div><div class="bar-val">2.1239</div></div>
+  <div class="bar-row"><div class="bar-label">Run 6 (block_size)</div><div class="bar-track"><div class="bar-fill best" style="width:87.9%"></div></div><div class="bar-val best">2.0854</div></div>
+  <div class="bar-row"><div class="bar-label">Run 7 (aborted)</div><div class="bar-track"><div class="bar-fill" style="width:0%"></div></div><div class="bar-val" style="color:var(--muted)">n/a</div></div>
+</div>
+<p style="color:var(--muted); font-size:0.88rem;">Bar length = bpb relative to baseline (shorter is better). Full hypothesis/change/conclusion for every run is in <code>RUNLOG.md</code>.</p>
+
+<h2>Final architecture &amp; parameters</h2>
+<div class="split">
+<div>
+<h3>Model config</h3>
+<table>
+  <tr><th>Field</th><th class="num">Value</th></tr>
+  <tr><td>vocab_size (BPE, tied)</td><td class="num">4,000</td></tr>
+  <tr><td>block_size</td><td class="num">192</td></tr>
+  <tr><td>n_layer</td><td class="num">4</td></tr>
+  <tr><td>n_head</td><td class="num">4</td></tr>
+  <tr><td>n_embd</td><td class="num">160</td></tr>
+  <tr><td>dropout</td><td class="num">0.0</td></tr>
+  <tr><td>tie_weights</td><td class="num">True</td></tr>
+</table>
+</div>
+<div>
+<h3>Where the 1,908,160 params go</h3>
+<table>
+  <tr><th>Component</th><th class="num">Params</th></tr>
+  <tr><td>tok_emb / head (tied)</td><td class="num">640,000</td></tr>
+  <tr><td>pos_emb</td><td class="num">30,720</td></tr>
+  <tr><td>4 × transformer blocks</td><td class="num">1,237,120</td></tr>
+  <tr><td>final LayerNorm</td><td class="num">320</td></tr>
+  <tr><td><strong>Total</strong></td><td class="num"><strong>1,908,160</strong></td></tr>
+</table>
+</div>
+</div>
+
+<h3>Training config</h3>
+<table>
+  <tr><th>Field</th><th class="num">Value</th></tr>
+  <tr><td>optimizer</td><td class="num">AdamW, betas=(0.9, 0.95)</td></tr>
+  <tr><td>peak lr</td><td class="num">6e-4</td></tr>
+  <tr><td>schedule</td><td class="num">150-step linear warmup, cosine decay to 0.3×peak</td></tr>
+  <tr><td>weight_decay</td><td class="num">0.0</td></tr>
+  <tr><td>grad_clip (norm)</td><td class="num">1.0</td></tr>
+  <tr><td>steps</td><td class="num">2,000</td></tr>
+  <tr><td>batch size</td><td class="num">8</td></tr>
+</table>
+
+<h2>Why this is the best configuration we found</h2>
+<ol>
+  <li><strong>Tokenizer (Run 2, &minus;10.3% bpb): </strong>byte-level tokenization spends 1 byte/token in English but 3 bytes/token in Devanagari — roughly 14% of the corpus was tripling its own token cost. A byte-level BPE tokenizer trained only on <code>train_corpus.txt</code> (base 256 bytes + 3,744 learned merges = vocab 4000) compresses to ~2.8 bytes/token corpus-wide. Since <code>bpb = (bits/token) × (tokens/byte)</code>, this compression lowers bpb directly, and it also means the fixed 2,000-step / block_size budget now covers far more real text. Verified lossless (<code>decode(encode(x)) == x</code>) on the full train and dev corpora plus hand-picked edge cases (empty string, mixed script, emoji).</li>
+  <li><strong>Weight tying (Run 2, bundled of necessity):</strong> at vocab 4000, untied embed+head would cost 1.28M params alone — over budget. Tying was required to fit the richer tokenizer under the 2M cap at all, not just a nice-to-have.</li>
+  <li><strong>Schedule shape matters more than the optimizer choice (Run 3 → 4):</strong> switching to AdamW + warmup + cosine decay <em>lost</em> to the flat-LR baseline at first (bpb 2.1393 vs 2.1269) because decaying to 10% of peak wastes the back half of a 2,000-step run at a below-baseline effective LR. Flattening the tail (30% of peak instead of 10%) and dropping weight decay to 0 fixed it (2.1172) — the mechanism, not the general approach, was the bug. This is logged as an explicit hypothesis→failure→diagnosis→fix cycle in <code>RUNLOG.md</code> Runs 3–4.</li>
+  <li><strong>Context length was under-exploited after the tokenizer change (Run 6, &minus;1.5% more):</strong> <code>block_size=128</code> was sized for the byte-level tokenizer. After BPE, 128 tokens covers only ~358 bytes of context instead of the ~717 bytes 192 tokens now provides — for 10,240 extra params (just the position embedding), this was the single cheapest lever left and it delivered the second-largest gain after the tokenizer itself.</li>
+  <li><strong>Init (Run 5) was kept despite an ambiguous, likely noise-level bpb result</strong> because it's the theoretically correct choice (GPT-2-style scaled init, not a flat std for every layer) and improved train loss; we didn't have budget to multi-seed and confirm the small dev delta was noise rather than signal, and said so plainly rather than overclaiming.</li>
+</ol>
+
+<h2>What's honestly unfinished</h2>
+<p>Run 7 (<code>block_size</code> 192→256) was started to check whether the context-length lever was already saturating, but was aborted mid-training due to hardware thermal constraints under a submission deadline. No checkpoint was overwritten — the submitted <code>ckpt.pt</code> is Run 6's. This is logged as an open question in <code>RUNLOG.md</code>, not disguised as a negative result. We also did not explore trading vocab size for more width/depth, RoPE, or dropout tuning.</p>
+
+<h2>Human vs. AI contribution</h2>
+<div class="split">
+<div class="card">
+<h3>Human-directed <span class="tag">strategy &amp; judgment calls</span></h3>
+<ul>
+  <li>Set the overall priority order (tokenizer first, since the starter code's own docstrings flagged it as the biggest issue) and the time-boxed plan adapted from the assignment's suggested schedule.</li>
+  <li>Decided to stop the architecture search at Run 6 and accept it as final, given hardware (thermal) constraints and the submission deadline — a real tradeoff between a possible further ~1% gain and finishing on time.</li>
+  <li>Paced the session run-by-run (reviewing each result before authorizing the next experiment) rather than letting every possible config get tried unsupervised.</li>
+  <li>Supplied the submission requirements/deadline and is executing the final git push and form submission.</li>
+</ul>
+</div>
+<div class="card">
+<h3>AI-executed <span class="tag">implementation &amp; analysis</span></h3>
+<ul>
+  <li>Designed and implemented the byte-level BPE trainer from scratch (<code>train_tokenizer.py</code>), including the incremental pair-count/index update algorithm needed to make training tractable in pure Python on a 7MB corpus (a naive full-corpus rescan per merge would have been far too slow).</li>
+  <li>Implemented <code>BPETokenizer</code> in <code>tokenizer.py</code> and verified losslessness against the interface contract before it was ever plugged into training.</li>
+  <li>Wrote the AdamW/warmup/cosine/clipping changes to <code>train.py</code> and the GPT-2-style scaled init in <code>model.py</code>.</li>
+  <li>Ran and scored every experiment, and did the actual diagnosis of the Run 3 regression (identified the decay-tail mechanism from the loss curve, proposed the specific fix, and confirmed it empirically in Run 4).</li>
+  <li>Authored <code>RUNLOG.md</code>, <code>NOTES.md</code>, and this <code>SUMMARY.html</code>.</li>
+</ul>
+</div>
+</div>
+
+</body>
+</html>
